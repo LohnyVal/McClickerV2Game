@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MC Clicker</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<div id="topfade"></div>
+
+<div id="game">
+
+  <div id="left">
+    <div id="title">
+      <img src="./img/logo.png" alt="MC Clicker">
+    </div>
+
+    <div id="chokedBodies">
+      <img id="bodyImage" src="./img/bodies/bodies014.png" draggable="false" alt="">
+    </div>
+
+    <div id="sell">
+      <div id="money">Money: 0$</div>
+      <div>
+        <div>Sell Chokes</div>
+        <button id="sellBtn"><span id="underline">Sell</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="main">
+
+    <div class="options" onclick="optionButton(this)">
+      <span class="bar1"></span>
+      <span class="bar2"></span>
+      <span class="bar3"></span>
+    </div>
+
+    <div class="showOptions">
+      <h1 id="titleOptions">Options</h1>
+       <button id="resetBtn">Reset</button>
+    </div>
+
+    <div id="mainburger">
+      <div id="chokes">Chokes: 0</div>
+      <img id="burger" src="./img/burger.png" draggable="false" alt="">
+    </div>
+
+   
+
+  </div>
+
+  <div id="right">
+    <div id="upgrades">
+      <button class="upgrade" id="upgradeButton">
+        <div id="upgrade-left">
+          <p>+1 choke / click</p>
+          <div class="price"><span id="upgrade-price">120</span>$</div>
+        </div>
+        <div id="upgrade-right"><img src="./img/upgrades/1click.png" alt=""></div>
+      </button>
+
+      <button class="upgrade" id="upgradeButtonSecond">
+        <div id="upgrade-left">
+          <p>+5 choke / click</p>
+          <div class="price"><span id="upgrade-price-second">150</span>$</div>
+        </div>
+        <div id="upgrade-right"><img src="./img/upgrades/5click.png" alt=""></div>
+      </button>
+
+      <button class="upgrade" id="upgradeButtonThird">
+        <div id="upgrade-left">
+          <p>+10 choke / click</p>
+          <div class="price"><span id="upgrade-price-third">180</span>$</div>
+        </div>
+        <div id="upgrade-right"><img src="./img/upgrades/10click.png" alt=""></div>
+      </button>
+
+
+      <button class="upgrade" id="inventoryUpgradeButton">
+        <div id="upgrade-left">
+          <p>+10 storage</p>
+          <div class="price"><span id="inventory-upgrade-price">210</span>$</div>
+        </div>
+        <div id="upgrade-right"><img src="./img/upgrades/10storage.png" alt=""></div>
+      </button>
+
+      <button class="upgrade" id="inventoryUpgradeButtonSecound">
+        <div id="upgrade-left">
+          <p>+20 storage</p>
+          <div class="price"><span id="inventory-upgrade-price-secound">300</span>$</div>
+        </div>
+        <div id="upgrade-right"><img src="./img/upgrades/20storage.png" alt=""></div>
+      </button>
+
+      <button class="upgrade" id="inventoryUpgradeButtonThird">
+        <div id="upgrade-left">
+          <p>+30 storage</p>
+          <div class="price"><span id="inventory-upgrade-price-third">450</span>$</div>
+        </div>
+        <div id="upgrade-right"><img src="./img/upgrades/30storage.png" alt=""></div>
+      </button>
+
+      <button class="upgrade" id="moreClicks">
+        <div id="upgrade-left">
+          <p>+1 click</p>
+          <div class="price"><span id="click-upgrade-price">50</span>$</div>
+        </div>
+        <div id="upgrade-right"><img src="./img/upgrades/1click.png" alt=""></div>
+      </button>
+
+      <button class="upgrade" id="moreClicks2">
+        <div id="upgrade-left">
+          <p>+5 click</p>
+          <div class="price"><span id="click-upgrade-price-secound">100</span>$</div>
+        </div>
+        <div id="upgrade-right"><img src="./img/upgrades/5click.png" alt=""></div>
+      </button>
+
+      <button class="upgrade" id="moreClicks3">
+        <div id="upgrade-left">
+          <p>+10 click</p>
+          <div class="price"><span id="click-upgrade-price-third">150</span>$</div>
+        </div>
+        <div id="upgrade-right"><img src="./img/upgrades/10click.png" alt=""></div>
+      </button>
+
+    </div>
+  </div>
+
+</div>
+
+<div id="sellChosenChokes" class="hidden">
+  <div class="popup-box">
+    <h1>Sell Chokes</h1>
+    <input type="number" id="sellInput" placeholder="Enter amount" min="1">
+    <div class="popup-buttons">
+      <button id="closeSell">Cancel</button>
+      <button id="confirmSell">Sell</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

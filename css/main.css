@@ -1,0 +1,484 @@
+body {
+    margin: 0px;
+    height: 100vh;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-y: hidden;
+}
+
+:root {
+    --mainColor1: rgb(29, 36, 45);
+    --mainColor2: rgb(45, 46, 58);
+    --mainColor3: rgb(182, 43, 43);
+    --buttonColor: rgb(182, 43, 43);
+    --upgradeColor1: rgb(160, 35, 35);
+    --upgradeColor2: rgb(182, 43, 43);
+    --upgardePrizeFontSize: 30px;
+}
+
+#topfade {
+    background-color: black;
+    background: linear-gradient(0deg,rgba(255, 255, 255, 0) 0%, rgba(23, 25, 31, 0.708) 100%);
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    pointer-events: none;
+}
+
+#game {
+    display: flex;
+    height: 100%;
+    background-color: rgb(172, 172, 198);
+}
+
+/* LEFT */
+
+#title {
+    display: flex;
+    justify-content: center;
+    margin: 40px;
+}
+
+#title img {
+    width: 300px;
+}
+
+#left {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% / 3);
+    background-color: var(--mainColor1);
+}
+
+#chokedBodies {
+    image-rendering: pixelated;
+    display: flex;
+    margin: 0px auto;
+}
+
+#chokedBodies img {
+    width: 350px;
+    border-radius: 16px;
+    box-shadow: rgb(47, 16, 16) 0px 0px 20px;
+    border: 3px solid #6d524b;
+}
+
+#sell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: center;
+    width: 75%;
+    gap: 40px;
+    margin-top: 50px;
+    padding: 20px;
+    border-radius: 20px;
+    font-size: 30px;
+    background-color: var(--mainColor2);
+}
+
+#sell div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#sell button {
+    position: relative;
+    width: 100px;
+    margin: 30px 0 20px 0;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    color: #fff;
+    background-color: var(--buttonColor);
+    font-size: 20px;
+    transition: 0.2s;
+}
+
+#underline {
+    position: relative;
+}
+
+#sell button #underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    background-color: black;
+    transform-origin: center;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+#sell button:hover #underline::after {
+    transform: scaleX(1);
+}
+
+#sell button:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+#sell button:active {
+    transform: scale(1.05);
+}
+
+/* MAIN */
+
+#main {
+    width: calc(100% / 3);
+    position: relative;
+    overflow: hidden;
+    border-left: 4px solid var(--mainColor3);
+    border-right: 4px solid var(--mainColor3);
+    background-color: var(--mainColor2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#chokes {
+    font-size: 40px;
+}
+
+#mainburger {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -50px;
+    gap: 40px;
+
+}
+
+#chokes, #money{
+    position: relative;
+    z-index: 10;
+}
+
+#mainburger img {
+    width: 350px;
+    transition: transform 0.2s;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    z-index: 5;
+}
+
+#mainburger img:hover {
+    transform: scale(1.1);
+}
+
+#mainburger img:active {
+    transform: scale(1.05) scaleX(1.1);
+}
+
+.blurred {
+    filter: blur(8px);
+    pointer-events: none;
+    user-select: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+.options {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    cursor: pointer;
+    z-index: 200;
+}
+
+.bar1, .bar2, .bar3 {
+    display: block;
+    width: 35px;
+    height: 5px;
+    background-color: white;
+    margin: 6px 0;
+    transition: 0.4s;
+}
+
+.change .bar1 {
+    transform: translate(0, 11px) rotate(-45deg);
+}
+
+.change .bar2 {
+    opacity: 0;
+}
+
+.change .bar3 {
+    transform: translate(0, -11px) rotate(45deg);
+}
+
+.showOptions {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    height: 22%;
+    align-items: center;
+    transform: translateY(-100%);
+    transition: transform 1s ease;
+    /* background-color: red; */
+    
+}
+
+
+.showOptions.visible{
+    transform: translateY(5%);
+}
+#titleOptions{
+    font-size: 4rem;
+}
+
+
+#sellChosenChokes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+}
+
+#sellChosenChokes.hidden {
+    display: none !important;
+}
+
+.popup-box {
+    background: rgba(255, 0, 0, 0.487);
+    padding: 80px;
+    border-radius: 12px;
+    text-align: center;
+    width: 300px;
+    border: 1px solid white;
+}
+
+#sellInput{
+    border-radius: 8px;
+    height: 30px;
+    width: 200px;
+    padding: 10px;
+    font-size: 1.5rem;
+}
+
+.popup-buttons {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+#closeSell, #confirmSell {
+    width: 140px;
+    height: 50px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+}
+
+#closeSell:hover, #confirmSell:hover {
+    transform: scale(1.05);
+}
+
+/* RIGHT */
+
+#right {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% / 3);
+    background-color: var(--mainColor1);
+}
+
+#upgrades {
+    overflow-y: auto;
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    margin-top: 20px;
+    max-height: 100%;
+    gap: 20px;
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+.upgrade {
+    display: flex;
+    background-color: var(--mainColor3);
+    width: 95%;
+    height: 125px;
+    transition: 0.1s;
+    border-radius: 16px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+#upgrades button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0;
+    font: inherit;
+    outline: none;
+}
+
+.upgrade:hover {
+    transform: scale(1.02);
+    box-shadow: rgb(126, 23, 23) 0px 0px 10px;
+}
+
+.upgrade:active {
+    transform: scale(1);
+}
+
+.upgrade > div {
+    display: flex;
+    padding: 10px;
+}
+
+#upgrade-left {
+    flex-direction: column;
+    width: 35%;
+    justify-content: center;
+    align-items: center;
+}
+
+
+#upgrade-right {
+    background-color: rgb(160, 35, 35);
+    width: 65%;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 0;
+}
+
+
+#upgrade-right img {
+    border-radius: 0;
+    image-rendering: pixelated;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upgrade p {
+    margin: 0;
+}
+
+#upgrade-price {
+    font-size: var(--upgardePrizeFontSize);
+}
+
+#inventory-upgrade-price {
+    font-size: var(--upgardePrizeFontSize);
+}
+
+.price {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+
+#upgradeButton, #upgradeButtonSecond, #upgradeButtonThird, 
+#inventoryUpgradeButton, #upgradeButtonFourth, #inventoryUpgradeButtonSecound,
+#moreClicks, #moreClicks2, #moreClicks3, #inventoryUpgradeButtonThird {
+    position: relative;
+    padding: 12px 28px;
+    background-color: rgba(255, 0, 0, 0.57);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+#upgradeButton::before, #upgradeButtonSecond::before, #upgradeButtonThird::before, 
+#inventoryUpgradeButton::before, #upgradeButtonFourth::before, #inventoryUpgradeButtonSecound::before,
+#moreClicks::before, #moreClicks2::before, #moreClicks3::before, #inventoryUpgradeButtonThird::before{
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 10px;
+    background: conic-gradient(
+        transparent,
+        transparent,
+        transparent,
+        #ffffff
+    );
+    animation: spin 2s linear infinite;
+    z-index: -1;
+    animation-play-state: paused;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+#upgradeButton:hover::before,
+#upgradeButtonSecond:hover::before,
+#upgradeButtonThird:hover::before,
+#inventoryUpgradeButton:hover::before,
+#inventoryUpgradeButtonSecound:hover::before,
+#inventoryUpgradeButtonThird:hover::before,
+#moreClicks:hover::before,
+#moreClicks2:hover::before,
+#moreClicks3:hover::before {
+    animation-play-state: running;
+    opacity: 1;
+}
+
+#upgradeButton::after,
+#upgradeButtonSecond::after,
+#upgradeButtonThird::after,
+#inventoryUpgradeButton::after,
+#inventoryUpgradeButtonSecound::after,
+#moreClicks::after,
+#moreClicks2::after,
+#moreClicks3::after,
+#inventoryUpgradeButtonThird::after{
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background: rgba(255, 0, 0, 0.36);
+    border-radius: 6px;
+    z-index: -1;
+}
+
+#resetBtn{
+    width: 200px;
+    height: 160px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+
+#upgrades span{
+    font-size: 2rem;
+}
+
+
+@keyframes spin {
+    from { 
+        transform: rotate(0deg); 
+    }
+    to { 
+        transform: rotate(360deg); 
+    }
+}
+
