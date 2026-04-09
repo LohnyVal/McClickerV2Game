@@ -21,10 +21,6 @@ let moreClick3 = Number(localStorage.getItem("click-upgrade-price-third")) || 15
 
 let clickPower = Number(localStorage.getItem("clickPower")) || 1;
 
-
-
-
-
 const game = document.getElementById("game");
 const sellAmount = 1;
 
